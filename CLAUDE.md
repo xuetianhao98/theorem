@@ -11,6 +11,10 @@ npm run build    # 输出到 dist/，同时校验文章文件头；项目没有�
 npm run new -- <slug> --title <标题> --category <分类>   # 新建文章
 ```
 
+## 部署
+
+main 分支有新提交时，Cloudflare Workers Builds 自动构建并部署，其他分支不会触发。配置在 Cloudflare 控制台，不在仓库里，所以没有 GitHub Actions workflow，也不需要 GitHub Secrets。部署结果可以在 GitHub 提交的检查记录（`Workers Builds: theorem`）里看到。不要再加 Actions 部署，否则会重复部署。
+
 ## 目录结构
 
 - `src/content/posts/`：文章，`<slug>.md` 或 `<slug>/index.md`

@@ -23,6 +23,7 @@ npm run new -- <slug> --title <标题> --category <分类>   # 新建文章
 - `public/icons.svg`：手绘图标
 - `scripts/`：辅助脚本
 - `wrangler.jsonc`：Cloudflare Workers 部署配置
+- `.github/workflows/deploy.yml`：main 分支有新提交时自动构建并部署（依赖仓库 Secrets `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`）
 
 ## 文档索引
 

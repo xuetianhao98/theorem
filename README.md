@@ -22,6 +22,8 @@ npm run new -- my-new-post --title "文章标题" --category tech --tags "C++,As
 
 头图（`cover: ./cover.jpg`，16:9）、图注（`coverCaption`）和读完日期（`book` 里的 `finished`）没有对应参数，需要时加到生成的文件头里。
 
+改动已发布的文章后，在文件头加一行 `updated: 2026-12-10`，文章页的日期行会显示成「发布日期 · 更新于 2026-12-10」。`updated` 不早于 `date` 才显示，所以同一天的小修不必加。
+
 正文里可用的写法：
 
 - 提示框：`<div class="note tip">…</div>`、`<div class="note warn">…</div>`（标签内外各空一行）

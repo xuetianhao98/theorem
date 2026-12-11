@@ -66,7 +66,7 @@ npm run new -- some-book --title "读《某书》" --category reading --book "�
 
 - **摘要：** 没传 `--summary` 时要在写完后补上。空摘要能通过构建，但文章列表和 RSS 描述会是空的。
 - **未写完的文章：** 不加 `--draft` 就会随下一次构建发布，所以没写完时要加 `--draft`，写完后删掉 `draft: true`。
-- **没有参数的字段：** `cover`、`coverCaption` 和 `book` 里的 `finished` 需要手动加到文件头。`cover` 的图片必须已经存在，否则构建失败；图片要和文章放在一起，所以应使用 `--dir`。
+- **没有参数的字段：** `cover`、`coverCaption`、`updated` 和 `book` 里的 `finished` 需要手动加到文件头。`cover` 的图片必须已经存在，否则构建失败；图片要和文章放在一起，所以应使用 `--dir`。`updated` 只用于改动已发布的文章，写 `updated: YYYY-MM-DD`，晚于 `date` 时文章页才会显示「更新于」。
 - **校验：** 运行 `npm run build`，它会按 `src/content.config.ts` 的 schema 校验文件头。
 
 ## 维护

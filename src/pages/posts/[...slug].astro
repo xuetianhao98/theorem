@@ -22,7 +22,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const showToc = !isTrip && toc.length >= 3;
 const words = wordCount(post.body);
 const photoCount = (post.body?.match(/!\[/g)?.length ?? 0) + (d.cover ? 1 : 0);
-const meta = [fmtDate(d.date), isTrip ? `${photoCount} 张照片` : `约 ${words} 字`, `${readMinutes(words)} 分钟`];
+const updated = d.updated && d.updated > d.date ? d.updated : undefined;
 const kicker = [cat.name, isTrip ? d.location : d.tags[0]].filter(Boolean).join(' · ');
 ---
 <Base title={d.title} description={d.summary}>
@@ -30,7 +30,12 @@ const kicker = [cat.name, isTrip ? d.location : d.tags[0]].filter(Boolean).join(
     <header class="ph">
       <div class="kick"><Icon name={d.icon ?? cat.icon} width={30} height={20} />{kicker}</div>
       <h1>{d.title}</h1>
-      <div class="meta mono">{meta.join(' · ')}</div>
+      <div class="meta mono">
+        <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {updated && <time datetime={updated.toISOString()}>更新于 {fmtDate(updated)}</time>}
+        <span>{isTrip ? `${photoCount} 张照片` : `约 ${words} 字`}</span>
+        <span>{readMinutes(words)} 分钟</span>
+      </div>
     </header>
 
     {d.cover && (
@@ -127,7 +132,8 @@ const kicker = [cat.name, isTrip ? d.location : d.tags[0]].filter(Boolean).join(
   .kick { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--accent-text); letter-spacing: .08em; }
   .kick :global(svg) { color: var(--accent); }
   h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.35; }
-  .meta { font-size: 12px; color: var(--muted-text); }
+  .meta { display: flex; flex-wrap: wrap; font-size: 12px; color: var(--muted-text); }
+  .meta > * + *::before { content: "·"; margin: 0 .55em; }
 
   .cover { margin: 0 0 40px; }
   .cover :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }

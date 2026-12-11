@@ -8,6 +8,7 @@ const posts = defineCollection({
     z.object({
       title: z.string(),
       date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
       category: z.enum(['tech', 'travel', 'life', 'reading']),
       tags: z.array(z.string()).default([]),
       summary: z.string(),

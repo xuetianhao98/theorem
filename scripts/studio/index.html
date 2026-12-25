@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>写作台 · Theorem</title>
+    <meta name="theme-color" content="#f8f7f3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/__studio/global.css" />
+    <link rel="stylesheet" href="/__studio/post.css" />
+    <link rel="stylesheet" href="/__studio/studio.css" />
+  </head>
+  <body>
+    <header class="studio-bar">
+      <div class="bar-left">
+        <a class="brand" href="/" title="返回博客首页">
+          <svg class="icon" width="30" height="20" viewBox="0 0 48 32" aria-hidden="true">
+            <use href="/icons.svg#i-mark" />
+          </svg>
+          <span>Theorem</span>
+        </a>
+        <span class="studio-badge mono">写作台</span>
+        <button type="button" class="btn" id="drawer-toggle" aria-expanded="false" aria-controls="post-drawer">
+          文章
+        </button>
+        <button type="button" class="btn" id="new-post-btn">+ 新建</button>
+      </div>
+
+      <div class="bar-center">
+        <span class="file-indicator mono" id="file-indicator"></span>
+        <span class="save-status mono" id="save-status"></span>
+      </div>
+
+      <div class="bar-right">
+        <div class="view-switch" role="group" aria-label="视图模式">
+          <button type="button" class="seg" data-view="split" aria-pressed="true">分屏</button>
+          <button type="button" class="seg" data-view="write" aria-pressed="false">写作</button>
+          <button type="button" class="seg" data-view="preview" aria-pressed="false">预览</button>
+        </div>
+        <button type="button" class="btn primary" id="save-btn" title="保存 (Ctrl/Cmd+S)">保存</button>
+        <a class="btn link-btn" id="open-site-link" href="/posts/" target="_blank" rel="noopener" aria-disabled="true">
+          在站点查看 ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="drawer" id="post-drawer" aria-label="文章列表" hidden>
+      <div class="drawer-head">
+        <strong>全部文章</strong>
+        <div class="drawer-actions">
+          <button type="button" class="btn small" id="drawer-new-btn">+ 新建文章</button>
+          <button type="button" class="btn small" id="drawer-close" aria-label="关闭文章列表">×</button>
+        </div>
+      </div>
+      <div class="drawer-search">
+        <input type="search" id="post-filter" placeholder="筛选标题、slug 或标签…" autocomplete="off" />
+      </div>
+      <ul class="post-list" id="post-list"></ul>
+    </aside>
+
+    <main class="workspace" id="workspace" data-mode="split">
+      <section class="editor-pane" aria-label="编辑区">
+        <details open class="fm-panel" id="fm-panel">
+          <summary class="fm-summary">
+            <span class="fm-summary-title">文章信息</span>
+            <span class="fm-summary-meta mono" id="fm-summary-meta"></span>
+          </summary>
+
+          <div class="fm-grid">
+            <label class="field span-2">
+              <span class="field-label">标题</span>
+              <input type="text" id="fm-title" placeholder="文章标题" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Slug（网址路径）</span>
+              <input type="text" id="fm-slug" class="mono" placeholder="my-new-post" autocomplete="off" />
+              <span class="field-hint mono" id="slug-hint">仅限小写字母、数字和连字符</span>
+            </label>
+
+            <div class="field">
+              <span class="field-label">状态</span>
+              <label class="check-pill">
+                <input type="checkbox" id="fm-draft" />
+                <span>草稿（仅本地 dev 显示）</span>
+              </label>
+            </div>
+
+            <div class="field span-2">
+              <span class="field-label">分类</span>
+              <div class="cat-group" id="fm-categories" role="radiogroup" aria-label="文章分类"></div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">发布日期</span>
+              <input type="text" id="fm-date" class="mono" placeholder="YYYY-MM-DD" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">更新日期（可选）</span>
+              <input type="text" id="fm-updated" class="mono" placeholder="YYYY-MM-DD" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">标签（逗号分隔）</span>
+              <input type="text" id="fm-tags" placeholder="如：AI, Astro" autocomplete="off" />
+            </label>
+
+            <div class="field">
+              <span class="field-label">手绘图标（可选）</span>
+              <div class="icon-picker">
+                <svg class="icon icon-preview" id="fm-icon-preview" width="30" height="20" viewBox="0 0 120 80" aria-hidden="true">
+                  <use href="/icons.svg#i-code" />
+                </svg>
+                <select id="fm-icon">
+                  <option value="">跟随分类默认</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="field span-2">
+              <span class="field-label">一句话摘要</span>
+              <textarea id="fm-summary" rows="2" placeholder="用于文章列表和 RSS 描述"></textarea>
+            </label>
+
+            <div class="field span-2 conditional" id="fm-travel-group" hidden>
+              <label class="field">
+                <span class="field-label">地点（游记）</span>
+                <input type="text" id="fm-location" placeholder="如：青岛" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="fm-book-group span-2 conditional" id="fm-reading-group" hidden>
+              <label class="field">
+                <span class="field-label">书名</span>
+                <input type="text" id="fm-book-title" placeholder="书名" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field-label">作者</span>
+                <input type="text" id="fm-book-author" placeholder="作者" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="field-label">读完日期（可选）</span>
+                <input type="text" id="fm-book-finished" class="mono" placeholder="YYYY-MM-DD" autocomplete="off" />
+              </label>
+            </div>
+          </div>
+
+          <div class="fm-feedback" id="fm-feedback" hidden></div>
+        </details>
+
+        <div class="editor-body-wrap">
+          <textarea
+            id="editor-body"
+            class="editor-textarea"
+            spellcheck="false"
+            placeholder="开始写正文（支持 Markdown，以及 <div class=&quot;note tip&quot;>、<div class=&quot;pair&quot;>、<svg class=&quot;diagram&quot;> 等 Theorem 写法）…"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="preview-pane" id="preview-pane" aria-label="实时预览">
+        <div class="preview-inner">
+          <article class="post" id="preview-article"></article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/__studio/client.js"></script>
+  </body>
+</html>

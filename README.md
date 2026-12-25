@@ -12,7 +12,9 @@ npm run build    # 输出到 dist/
 
 ## 写文章
 
-用命令生成预填好文件头的空文件，然后接着写正文：
+可以在本地启动 `npm run dev` 后打开 `http://localhost:4321/_studio/`，在网页写作台里新建、编辑文章并实时预览排版效果（仅在本地 `dev` 模式下可用，不会打包进构建产物）。
+
+也可以继续用命令行生成预填好文件头的空文件，然后用编辑器写正文：
 
 ```bash
 npm run new -- my-new-post --title "文章标题" --category tech --tags "C++,Astro" --summary "一句话摘要"

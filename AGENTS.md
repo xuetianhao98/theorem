@@ -28,18 +28,21 @@ npm run new -- <slug> --title <标题> --category <分类>   # 新建文章（�
 - `src/lib/site.ts`：站点信息、分类元数据、文章查询（`getPosts`）、日期格式化、字数与阅读时长计算、URL 工具
 - `src/lib/shiki-theme.js`：代码高亮主题（浅色 5 色方案）
 - `src/styles/global.css`：颜色、字体、版心宽度、间距等设计变量（仅浅色模式 `color-scheme: light`）
+- `src/styles/post.css`：文章页排版与布局样式（线上文章页与本地写作台预览区共用）
 - `public/icons.svg`：手绘图标 SVG sprite（正文提示框的 mask 图标另存为 `public/icons/tip.svg` 和 `public/icons/warn.svg`）
 - `scripts/new-post.mjs`：新建文章脚手架脚本（通过 `npm run new` 调用）
+- `scripts/studio/`：仅在 `npm run dev` 时启用的本地写作台（`/_studio/`）与渲染/读写中间件
 - `wrangler.jsonc`：Cloudflare Workers 静态资源托管配置（`./dist`，强制尾斜杠、404 页面）
 - `docs/`：项目工具与维护文档
 
 ## 关键架构约定与联动修改
 
 - **新建与编辑文章**：新建文章必须使用 `npm run new -- ...`，不要手写文件头。处理文章新建、修改、排版或发布时，请使用工作区 Skill `write-post`（`.agents/skills/write-post/SKILL.md`）。
-- **分类定义三处同步**：分类列表（`tech` / `travel` / `life` / `reading`）同时维护在以下三处（脚本无法导入 `astro:content`），增删分类时须同步更新：
+- **分类定义四处同步**：分类列表（`tech` / `travel` / `life` / `reading`）同时维护在以下四处（脚本无法导入 `astro:content`），增删分类时须同步更新：
   1. `src/content.config.ts` 的 `category` 枚举
   2. `scripts/new-post.mjs` 的 `CATEGORIES`
   3. `src/lib/site.ts` 的 `CATEGORIES`
+  4. `scripts/studio/server.mjs` 的 `CATEGORIES`
 - **Schema 与脚本/文档同步**：修改 `src/content.config.ts` 的文章文件头 schema 时，须同步检查 `scripts/new-post.mjs`、`docs/new-post-tool.md` 以及 `.agents/skills/write-post/SKILL.md`。
 - **手绘图标尺寸约定**：`src/components/Icon.astro` 中硬编码了 `48x32` viewBox 的图标列表（`i-mark`、`i-tip`、`i-warn`），其余图标默认使用 `120x80`。在 `public/icons.svg` 新增非 `120x80` 图标时需同步更新 `Icon.astro`。
 - **路由与静态生成**：`astro.config.mjs` 开启了 `trailingSlash: 'always'` 和 `build.inlineStylesheets: 'never'`，站内链接保持尾斜杠格式（如 `/posts/<slug>/`、`/categories/<cat>/`、`/tags/<tag>/`）。

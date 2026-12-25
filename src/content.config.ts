@@ -13,6 +13,7 @@ const posts = defineCollection({
       tags: z.array(z.string()).default([]),
       summary: z.string(),
       icon: z.string().optional(),
+      tone: z.enum(['quiet']).optional(),
       location: z.string().optional(),
       cover: image().optional(),
       coverCaption: z.string().optional(),

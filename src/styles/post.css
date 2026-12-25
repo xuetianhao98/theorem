@@ -87,3 +87,12 @@
 .post .prose .note.tip { --i: url('/icons/tip.svg'); }
 .post .prose .note.warn { --i: url('/icons/warn.svg'); }
 .post .prose .note > :last-child { margin-bottom: 0; }
+
+/* 单篇素色模式下的链接下划线去蓝 */
+:root[data-tone="quiet"] .post .prose a:not(.anchor) { text-decoration-color: rgb(99 101 105 / .4); }
+
+/* 文末极简尾饰 */
+.post .prose .coda { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2.2em 0 .4em; color: var(--muted); }
+.post .prose .coda::before,
+.post .prose .coda::after { content: ""; width: 32px; height: 1px; background: var(--line); }
+.post .prose .coda svg { display: block; opacity: .75; }

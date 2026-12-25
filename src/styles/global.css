@@ -20,6 +20,16 @@
   --ease: 180ms ease-out;
 }
 
+/* 单篇素色氛围（如纪念、哀悼类文章） */
+:root[data-tone="quiet"] {
+  --bg: #f5f5f3;
+  --accent: #636569;
+  --accent-text: #55575b;
+  --soft: #e5e5e2;
+  --line: #e2e2de;
+  --code-bg: #ecece9;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {

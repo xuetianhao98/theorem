@@ -26,7 +26,7 @@ const photoCount = (post.body?.match(/!\[/g)?.length ?? 0) + (d.cover ? 1 : 0);
 const updated = d.updated && d.updated > d.date ? d.updated : undefined;
 const kicker = [cat.name, isTrip ? d.location : d.tags[0]].filter(Boolean).join(' · ');
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} tone={d.tone}>
   <article class:list={['post', { trip: isTrip, 'has-toc': showToc }]}>
     <header class="ph">
       <div class="kick"><Icon name={d.icon ?? cat.icon} width={30} height={20} />{kicker}</div>

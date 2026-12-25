@@ -39,7 +39,7 @@ npm run new -- <slug> --title "<标题>" --category <分类> [选项]
 ### 可用图标 ID（定义于 `public/icons.svg`）
 
 - 分类默认图标：`i-code`（tech）、`i-hill`（travel）、`i-cup`（life）、`i-book`（reading）
-- 其他可用图标：`i-horizon`、`i-lost`、`i-mark`、`i-tip`、`i-warn`
+- 其他可用图标：`i-horizon`、`i-lost`、`i-mark`、`i-tip`、`i-warn`、`i-candle`
 
 ### 示例
 
@@ -64,6 +64,7 @@ npm run new -- some-book --title "读《某书》" --category reading --book "�
 - `coverCaption: "..."`：头图图注（同时作为头图 `alt`）。
 - `updated: YYYY-MM-DD`：改动**已发布**文章时添加。文章页仅在 `updated` **严格晚于** `date` 时显示「更新于 YYYY-MM-DD」，发布当天的小修无需添加。
 - `book.finished: YYYY-MM-DD`：读书笔记读完日期，写在 `book` 对象内，如 `book: { title: "书名", author: "作者", finished: 2026-12-01 }`。
+- `tone: quiet`：开启单篇素色氛围模式，将页面背景与点缀色退为中性素灰（适合纪念、哀悼等沉静主题文章）。
 
 ## 3. 正文特殊写法与渲染规则
 
@@ -91,6 +92,7 @@ npm run new -- some-book --title "读《某书》" --category reading --book "�
   ```
 
 - **手绘示意图**：使用 `<svg class="diagram">`，线条元素加 `class="ink"`，浅色填充元素可加 `class="fillsoft"`。
+- **文末极简尾饰**：使用 `<div class="coda" aria-hidden="true">` 包裹小尺寸图标（如复用 `/icons.svg#i-candle`），渲染为居中尾饰与两侧细灰线。
 - **自动排版行为**：
   - **目录（TOC）**：非 `travel` 分类且包含至少 3 个二级标题（`##`）时自动显示右侧目录。
   - **游记统计**：`travel` 分类元信息显示照片数量（正文 `![` 数量 + `cover`），其他分类显示字数与预计阅读时间。

@@ -19,21 +19,15 @@ npm run new -- <slug> --title <标题> --category <分类>   # 新建文章（�
 - 部署结果可在 GitHub 提交的检查记录（`Workers Builds: theorem`）查看。
 - **禁止新增 GitHub Actions 部署流程**，否则会导致重复部署。
 
-## 目录结构
+## 关键文件位置
 
-- `src/content/posts/`：文章目录，格式为 `<slug>.md` 或 `<slug>/index.md`（带本地图片时使用目录形式）
-- `src/content.config.ts`：文章文件头（frontmatter）的 Zod schema 定义
-- `src/pages/`：静态路由（首页、文章列表与详情、分类、标签、RSS、关于页、404）
-- `src/components/`、`src/layouts/`：组件与基础布局
-- `src/lib/site.ts`：站点信息、分类元数据、文章查询（`getPosts`）、日期格式化、字数与阅读时长计算、URL 工具
-- `src/lib/shiki-theme.js`：代码高亮主题（浅色 5 色方案）
-- `src/styles/global.css`：颜色、字体、版心宽度、间距等设计变量（仅浅色模式 `color-scheme: light`）
-- `src/styles/post.css`：文章页排版与布局样式（线上文章页与本地写作台预览区共用）
-- `public/icons.svg`：手绘图标 SVG sprite（正文提示框的 mask 图标另存为 `public/icons/tip.svg` 和 `public/icons/warn.svg`）
-- `scripts/new-post.mjs`：新建文章脚手架脚本（通过 `npm run new` 调用）
-- `scripts/studio/`：仅在 `npm run dev` 时启用的本地写作台（`/_studio/`）与渲染/读写中间件
+- `src/content/posts/`：文章目录（`<slug>.md` 或带本地图片的 `<slug>/index.md`）
+- `src/content.config.ts`：文章 frontmatter 的 Zod schema
+- `src/lib/site.ts` / `src/lib/shiki-theme.js`：站点元数据、分类、文章查询与 5 色浅色代码高亮主题
+- `src/styles/global.css` / `src/styles/post.css`：设计变量（仅 `color-scheme: light`）与文章排版样式（线上文章页与本地写作台共用）
+- `public/icons.svg`：手绘图标 SVG sprite（正文提示框 mask 图标另存为 `public/icons/tip.svg`、`public/icons/warn.svg`）
+- `scripts/new-post.mjs` / `scripts/studio/`：新建文章脚手架与仅在 `npm run dev` 启用的本地写作台（`/_studio/`）
 - `wrangler.jsonc`：Cloudflare Workers 静态资源托管配置（`./dist`，强制尾斜杠、404 页面）
-- `docs/`：项目工具与维护文档
 
 ## 关键架构约定与联动修改
 

@@ -71,5 +71,5 @@ npm run new -- some-book --title "读《某书》" --category reading --book "�
 
 ## 维护
 
-- **分类：** 分类在 `scripts/new-post.mjs` 的 `CATEGORIES` 和 `src/content.config.ts` 的 `category` 枚举里各有一份，脚本无法导入后者。增删分类时两处都要改，同时还要改 `src/lib/site.ts` 里的分类信息。
+- **分类：** 分类列表同时维护在 `src/content.config.ts` 的 `category` 枚举、`scripts/new-post.mjs` 的 `CATEGORIES`、`src/lib/site.ts` 的 `CATEGORIES` 与 `scripts/studio/server.mjs` 的 `CATEGORIES` 四处（脚本无法导入 `astro:content`），增删分类时须同步更新。
 - **文件头字段：** 修改 schema 时，检查脚本的参数和本文档是否需要同步。

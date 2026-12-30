@@ -20,21 +20,18 @@ npm run new -- <slug> --title "<标题>" --category <分类> [选项]
 
 > `npm run new` 后面的 `--` 不能省略，否则参数会被 npm 拦截而传不到 `scripts/new-post.mjs`。
 
-### 常用参数
+### 常用参数与注意
 
-| 参数 | 必填 | 说明 |
-|---|---|---|
-| `<slug>` | 是 | 文件名与 URL，格式必须满足 `^[a-z0-9]+(-[a-z0-9]+)*$` |
-| `--title` | 是 | 文章标题（脚本使用 `JSON.stringify` 转义，含冒号、引号、`#` 或纯数字均安全） |
-| `--category` | 是 | `tech`（技术）/ `travel`（游记）/ `life`（日常）/ `reading`（读书） |
-| `--summary` | 否 | 一句话摘要；未传时留空，**发布前务必补齐**（否则列表页和 RSS 描述为空） |
-| `--tags` | 否 | 逗号分隔，中英文逗号均可，如 `"C++,Astro"` |
-| `--date` | 否 | `YYYY-MM-DD`，默认本地时区今天 |
-| `--draft` | 否 | 写入 `draft: true`，仅在 `npm run dev` 下可见；**未写完的文章务必加上** |
-| `--dir` | 否 | 生成 `src/content/posts/<slug>/index.md`，**含本地图片或头图时使用** |
-| `--icon` | 否 | 覆盖分类默认图标（脚本**不校验**图标是否存在，传入前先核对下方列表） |
-| `--location` | 否 | 游记地点（`travel` 分类会显示在文章顶部 kicker 中） |
-| `--book` / `--author` | 否 | 读书笔记的书名与作者，**二者必须同时提供** |
+完整参数列表与报错行为见 [docs/new-post-tool.md](../../../docs/new-post-tool.md)，关键约定：
+
+- `<slug>`：必填，须满足 `^[a-z0-9]+(-[a-z0-9]+)*$`；`<slug>.md` 与 `<slug>/` 对应同一 URL `/posts/<slug>/`，脚本会防冲突且不覆盖已有文件。
+- `--category`：必填，`tech` / `travel` / `life` / `reading`。
+- `--summary`：未传时留空，**发布前务必补齐**（否则列表页和 RSS 描述为空）。
+- `--draft`：未写完的文章务必加上，仅 `npm run dev` 下可见。
+- `--dir`：含本地图片或头图时使用，生成 `src/content/posts/<slug>/index.md`。
+- `--icon`：覆盖分类默认图标；**脚本不校验图标是否存在**，传入前先核对下方列表。
+- `--book` / `--author`：读书笔记参数，**二者必须同时提供**。
+- `--tags`（中英文逗号均可）、`--date`（`YYYY-MM-DD`）、`--location`（游记地点，显示在顶部 kicker）。
 
 ### 可用图标 ID（定义于 `public/icons.svg`）
 
@@ -44,17 +41,10 @@ npm run new -- <slug> --title "<标题>" --category <分类> [选项]
 ### 示例
 
 ```bash
-# 普通技术文章
 npm run new -- my-new-post --title "文章标题" --category tech --tags "C++,Astro" --summary "一句话摘要"
-
-# 带图片的游记（使用 --dir 将图片与 index.md 放在一起）
 npm run new -- qingdao-trip --title "青岛三日" --category travel --location "青岛" --dir
-
-# 读书笔记草稿
 npm run new -- some-book --title "读《某书》" --category reading --book "某书" --author "某作者" --draft
 ```
-
-> `<slug>.md` 与 `<slug>/` 对应同一 URL `/posts/<slug>/`，脚本会同时检查二者防冲突，不会覆盖已有文件。
 
 ## 2. 手动补充的 Frontmatter 字段
 
@@ -68,7 +58,7 @@ npm run new -- some-book --title "读《某书》" --category reading --book "�
 
 ## 3. 正文特殊写法与渲染规则
 
-样式定义在 `src/pages/posts/[...slug].astro` 与 `src/styles/global.css`：
+样式定义在 `src/styles/post.css` 与 `src/styles/global.css`：
 
 - **提示框**：使用 `<div class="note tip">`（提示）或 `<div class="note warn">`（注意），**标签内外各空一行**以保证内部 Markdown 正常解析：
 
